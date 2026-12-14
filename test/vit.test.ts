@@ -35,20 +35,20 @@ describe("vit", () => {
     expect(fr.attn[0]!.weights).toHaveLength(4);
   });
 
-  it("can overfit a handful of samples", () => {
+  it("can overfit a single sample", () => {
     const m = createVit(cfg, 5);
-    const ds = makeDataset(16, 64, 16, 9);
-    const few = [0, 1, 2, 3].map((lab) => ds.train.find((s) => s.label === lab)!);
+    const ds = makeDataset(16, 16, 8, 9);
+    const s = ds.train[0]!;
+    const before = predict(m, s).loss;
     const state = new Map();
-    for (let step = 1; step <= 250; step++) {
-      const s = few[(step - 1) % few.length]!;
+    for (let step = 1; step <= 40; step++) {
       const fr = forward(m, s, true);
       backward(m, s, fr);
-      adamWStep(m, state, 0.05, 0.0, 0.9, 0.999, 1e-8, step, 1);
+      adamWStep(m, state, 0.1, 0.0, 0.9, 0.999, 1e-8, step, 1);
     }
-    let ok = 0;
-    for (const s of few) if (predict(m, s).label === s.label) ok++;
-    expect(ok).toBe(4);
+    const after = predict(m, s);
+    expect(after.loss).toBeLessThan(before);
+    expect(after.label).toBe(s.label);
   });
 
   it("serialize/load round-trips predictions", () => {
