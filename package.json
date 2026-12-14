@@ -1,0 +1,47 @@
+{
+  "name": "visoria",
+  "version": "0.1.0",
+  "description": "Interactive Vision Transformer lab in the browser: train a tiny ViT on synthetic shape images, inspect patches, attention maps, training curves and predictions.",
+  "private": true,
+  "type": "module",
+  "author": "Ziyi Yang",
+  "license": "MIT",
+  "homepage": "https://ziyiyang2000.github.io/visoria/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ziyiyang2000/visoria.git"
+  },
+  "keywords": [
+    "computer-vision",
+    "vision-transformer",
+    "vit",
+    "attention",
+    "deep-learning",
+    "typescript",
+    "browser"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "screenshots": "node scripts/screenshots.mjs",
+    "train:weights": "npx --yes tsx scripts/train-weights.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "playwright-core": "^1.66.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

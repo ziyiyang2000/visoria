@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Visoria — interactive Vision Transformer lab: train a tiny ViT on synthetic shape images, inspect patches, attention maps and predictions in the browser."
+    />
+    <meta name="theme-color" content="#05070f" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>Visoria · Vision Transformer Lab</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="./favicon.svg" alt="" class="logo" width="34" height="34" />
+        <div>
+          <div class="brand-name">VISORIA</div>
+          <div class="brand-sub" data-i18n="tagline">Vision Transformer Lab</div>
+        </div>
+      </div>
+      <nav class="tabs">
+        <button class="tab active" data-tab="inspect" data-i18n="tabInspect">Inspect</button>
+        <button class="tab" data-tab="train" data-i18n="tabTrain">Train</button>
+        <button class="tab" data-tab="gallery" data-i18n="tabGallery">Gallery</button>
+      </nav>
+      <div class="status-pill" id="status">ready</div>
+      <div class="top-actions">
+        <a class="btn ghost" href="https://github.com/ziyiyang2000/visoria" target="_blank" rel="noopener"
+          >GitHub</a
+        >
+        <button id="lang" class="btn ghost">中文</button>
+      </div>
+    </header>
+    <main>
+      <section class="view" id="view-inspect">
+        <div class="grid two">
+          <section class="card">
+            <div class="card-head"><h2 data-i18n="sample">Sample image</h2></div>
+            <canvas id="img" width="256" height="256"></canvas>
+            <div class="row">
+              <button id="next-sample" class="btn" data-i18n="next">Next sample</button>
+              <button id="run-forward" class="btn primary" data-i18n="run">Run ViT</button>
+            </div>
+            <p class="hint" id="pred-label"></p>
+            <div class="bars" id="prob-bars"></div>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2 data-i18n="patches">Patches</h2></div>
+            <canvas id="patches" width="320" height="320"></canvas>
+            <label class="field slider"
+              ><span data-i18n="layer">Layer</span>
+              <input id="layer" type="range" min="0" max="1" step="1" value="0" />
+              <output id="layer-val">0</output>
+            </label>
+            <label class="field slider"
+              ><span data-i18n="head">Head</span>
+              <input id="head" type="range" min="0" max="3" step="1" value="0" />
+              <output id="head-val">0</output>
+            </label>
+            <h3 data-i18n="attn">Attention (CLS → patches)</h3>
+            <canvas id="attn" width="320" height="320"></canvas>
+          </section>
+        </div>
+      </section>
+      <section class="view hidden" id="view-train">
+        <div class="grid two">
+          <section class="card">
+            <div class="card-head"><h2 data-i18n="trainTitle">Continue training</h2></div>
+            <p class="hint" data-i18n="trainHint">
+              Teaching-scale ViT on synthetic 16×16 shapes. Pretrained weights load by default; press Train to
+              keep fitting.
+            </p>
+            <label class="field slider"
+              ><span data-i18n="steps">Steps</span>
+              <input id="steps" type="range" min="20" max="200" step="10" value="60" />
+              <output id="steps-val">60</output>
+            </label>
+            <label class="field slider"
+              ><span data-i18n="lr">Learning rate</span>
+              <input id="lr" type="range" min="0.005" max="0.08" step="0.005" value="0.03" />
+              <output id="lr-val">0.030</output>
+            </label>
+            <div class="row">
+              <button id="train-btn" class="btn primary" data-i18n="train">Train</button>
+              <button id="reset-btn" class="btn" data-i18n="reset">Reset random</button>
+            </div>
+            <p class="hint" id="train-stats"></p>
+          </section>
+          <section class="card">
+            <div class="card-head"><h2 data-i18n="curves">Loss & accuracy</h2></div>
+            <canvas id="curves" width="520" height="280"></canvas>
+            <p class="hint" id="param-count"></p>
+          </section>
+        </div>
+      </section>
+      <section class="view hidden" id="view-gallery">
+        <section class="card">
+          <div class="card-head"><h2 data-i18n="galleryTitle">Test gallery</h2></div>
+          <p class="hint" data-i18n="galleryHint">
+            Predictions on held-out synthetic shapes (circle, square, cross, stripe).
+          </p>
+          <div id="gallery" class="gallery"></div>
+          <button id="refresh-gallery" class="btn" data-i18n="refresh">Refresh</button>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
