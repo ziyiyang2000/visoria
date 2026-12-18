@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { extractPatches, generateSample, makeDataset, CLASSES } from "../src/data/shapes";
+import {
+  extractPatches,
+  generateSample,
+  makeDataset,
+  trainingSampleIndex,
+  CLASSES,
+} from "../src/data/shapes";
 import { Random } from "../src/core/rng";
 
 describe("shapes dataset", () => {
@@ -20,5 +26,13 @@ describe("shapes dataset", () => {
     const patches = extractPatches(s.pixels, 16, 4);
     expect(patches).toHaveLength(16);
     expect(patches[0]!.length).toBe(4 * 4 * 3);
+  });
+
+  it("visits every training sample across consecutive steps", () => {
+    const n = 200;
+    const seen = new Set<number>();
+    for (let step = 0; step < n; step++) seen.add(trainingSampleIndex(step, n));
+    expect(seen.size).toBe(n);
+    expect(trainingSampleIndex(n + 3, n)).toBe(3);
   });
 });

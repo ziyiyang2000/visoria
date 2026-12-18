@@ -193,3 +193,12 @@ export function sampleToImageData(sample: Sample): ImageData {
   }
   return new ImageData(data, size, size);
 }
+
+/**
+ * Training sample index for optimiser step `step`.
+ * Steps advance by one per sample, so consecutive steps visit consecutive
+ * samples and every training example is eventually seen.
+ */
+export function trainingSampleIndex(step: number, nTrain: number): number {
+  return step % nTrain;
+}

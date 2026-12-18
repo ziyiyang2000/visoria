@@ -1,5 +1,5 @@
 import "./style.css";
-import { CLASSES, makeDataset, type Sample } from "./data/shapes";
+import { CLASSES, makeDataset, trainingSampleIndex, type Sample } from "./data/shapes";
 import {
   adamWStep,
   createVit,
@@ -99,7 +99,7 @@ async function trainMore() {
   const lr = Number(lrEl.value);
   setStatus("training...");
   for (let i = 0; i < steps; i++) {
-    const s = dataset.train[(state.step + i) % dataset.train.length]!;
+    const s = dataset.train[trainingSampleIndex(state.step, dataset.train.length)]!;
     const fr = forward(state.model, s, true);
     backward(state.model, s, fr);
     state.step += 1;
@@ -123,6 +123,7 @@ async function trainMore() {
     "% · test loss=" +
     te.loss.toFixed(3);
   runForward();
+  refreshGallery();
   setStatus("ready");
   state.training = false;
 }
@@ -138,6 +139,7 @@ function resetRandom() {
   $("param-count").textContent =
     "params=" + parameterCount(state.model) + " · test acc=" + (te.acc * 100).toFixed(1) + "%";
   runForward();
+  refreshGallery();
 }
 function refreshGallery() {
   const root = $("gallery");
