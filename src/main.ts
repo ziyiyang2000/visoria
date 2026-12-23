@@ -105,7 +105,8 @@ async function trainMore() {
     state.step += 1;
     adamWStep(state.model, state.adam, lr, 0.02, 0.9, 0.999, 1e-8, state.step, 1);
     if (i % 10 === 9 || i === steps - 1) {
-      const te = evaluate(state.model, dataset.test.slice(0, 40));
+      // Use the full test set so the curve matches the test accuracy shown elsewhere.
+      const te = evaluate(state.model, dataset.test);
       state.lossHist.push(te.loss);
       state.accHist.push(te.acc);
       drawCurves($<HTMLCanvasElement>("curves"), state.lossHist, state.accHist);
