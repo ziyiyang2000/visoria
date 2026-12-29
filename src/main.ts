@@ -92,9 +92,14 @@ function nextSample() {
   paintSample();
   runForward();
 }
+// Incremented on reset so a training run that is waiting to resume stops
+// instead of continuing to train the newly initialised model.
+let trainRun = 0;
+
 async function trainMore() {
   if (state.training) return;
   state.training = true;
+  const run = trainRun;
   const steps = Number(stepsEl.value);
   const lr = Number(lrEl.value);
   setStatus("training...");
@@ -113,6 +118,7 @@ async function trainMore() {
       $("train-stats").textContent =
         "step " + state.step + " · acc " + (te.acc * 100).toFixed(1) + "% · loss " + te.loss.toFixed(3);
       await new Promise((r) => setTimeout(r, 0));
+      if (run !== trainRun) return;
     }
   }
   const te = evaluate(state.model, dataset.test);
@@ -129,6 +135,9 @@ async function trainMore() {
   state.training = false;
 }
 function resetRandom() {
+  const wasTraining = state.training;
+  trainRun += 1;
+  state.training = false;
   state.model = createVit(CFG, (Math.random() * 1e9) | 0);
   state.adam = new Map();
   state.step = 0;
@@ -141,6 +150,7 @@ function resetRandom() {
     "params=" + parameterCount(state.model) + " · test acc=" + (te.acc * 100).toFixed(1) + "%";
   runForward();
   refreshGallery();
+  if (wasTraining) setStatus("ready");
 }
 function refreshGallery() {
   const root = $("gallery");
