@@ -25,7 +25,7 @@
 - **Patch embedding** — non-overlapping 4×4 patches, CLS token, learned positional embeddings.
 - **Tiny ViT** — pre-norm blocks, multi-head self-attention, GELU MLP, AdamW with gradient clipping.
 - **Attention microscope** — pick a layer and head; see how the CLS token attends over the patch grid.
-- **Train in the browser** — continue from shipped pretrained weights or reset to random initialisation.
+- **Train in the browser** — continue from shipped pretrained weights, reset to random initialisation, or restore the shipped pretrained weights without reloading the page.
 - **Bilingual UI** — English / 中文. Zero runtime dependencies. GitHub Pages via CI.
 
 ## Honest limits

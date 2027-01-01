@@ -176,6 +176,17 @@ $("next-sample").onclick = nextSample;
 $("run-forward").onclick = runForward;
 $("train-btn").onclick = () => void trainMore();
 $("reset-btn").onclick = resetRandom;
+$("restore-btn").onclick = () => {
+  // Stop any running training loop before replacing the model weights.
+  trainRun += 1;
+  state.training = false;
+  state.lossHist = [];
+  state.accHist = [];
+  drawCurves($<HTMLCanvasElement>("curves"), [], []);
+  loadPretrained();
+  runForward();
+  refreshGallery();
+};
 $("refresh-gallery").onclick = refreshGallery;
 layerEl.oninput = paintAttn;
 headEl.oninput = paintAttn;
